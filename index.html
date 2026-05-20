@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caixa Mágica</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f2f2f2;
+    }
+
+    #caixa-magica{
+      width: 300px;
+      height: 300px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .info{
+      margin-top: 25px;
+      font-size: 16px;
+      color: #444;
+      text-align: center;
+    }
+
+    .info span{
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="caixa-magica">
+    Pressione uma tecla
+  </div>
+
+  <div class="info">
+    <p><span>R</span> = Vermelho</p>
+    <p><span>B</span> = Azul</p>
+    <p><span>G</span> = Verde</p>
+    <p><span>Enter</span> = Aumenta</p>
+    <p><span>Backspace</span> = Diminui</p>
+  </div>
+
+  <script>
+    const caixa = document.getElementById("caixa-magica");
+    let tamanho = 300;
+
+    document.addEventListener("keydown", function(event){
+
+      // Mostrar última tecla pressionada
+      caixa.innerText = event.key;
+
+      // Cores normais
+      if(event.key === "r" || event.key === "R"){
+        caixa.style.backgroundColor = "red";
+        caixa.style.color = "white";
+      }
+
+      if(event.key === "b" || event.key === "B"){
+        caixa.style.backgroundColor = "blue";
+        caixa.style.color = "white";
+      }
+
+      if(event.key === "g" || event.key === "G"){
+        caixa.style.backgroundColor = "green";
+        caixa.style.color = "white";
+      }
+
+      // Aumentar
+      if(event.key === "Enter"){
+        tamanho += 40;
+        caixa.style.width = tamanho + "px";
+        caixa.style.height = tamanho + "px";
+      }
+
+      // Diminuir
+      if(event.key === "Backspace"){
+        event.preventDefault();
+        tamanho -= 40;
+
+        if(tamanho < 150){
+          tamanho = 150;
+        }
+
+        caixa.style.width = tamanho + "px";
+        caixa.style.height = tamanho + "px";
+      }
+
+    });
+  </script>
+
+</body>
+</html>
